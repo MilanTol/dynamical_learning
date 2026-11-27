@@ -1,8 +1,8 @@
 
-from dyn_contrastive import *
+from base import *
 from supervisors import gradient_supervisor, forward_supervisor
 
-# ---------- 3. Example: non-reciprocal linear network ------------------------
+# ---------- Example: non-reciprocal linear network ------------------------
 if __name__ == "__main__":
     N = 4
     key = jax.random.PRNGKey(0)

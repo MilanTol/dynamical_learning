@@ -1,7 +1,7 @@
 import jax
 import jax.numpy as jnp
 
-from dyn_contrastive import simulate
+from base import simulate
 
 # A supervisor returns the clamped trajectory: sup(sys, w, ts, task, xF, eta) -> xC.
 def forward_supervisor(out_mask):
