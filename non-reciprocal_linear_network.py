@@ -1,7 +1,7 @@
 
-from base import *
-from supervisors import gradient_supervisor, forward_supervisor
-from plotting import plot_results
+from src.base import *
+from src.supervisors import gradient_supervisor, forward_supervisor
+from src.plotting import plot_results
 
 # ---------- Example: non-reciprocal linear network ------------------------
 if __name__ == "__main__":

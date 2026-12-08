@@ -1,5 +1,5 @@
 
-from base import *
+from src.base import *
 
 def plot_results(sys, w_init, w_final, ts, task, hist, out_idx=None, target=None,
                  path="results.png"):
