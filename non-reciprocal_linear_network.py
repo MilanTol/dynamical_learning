@@ -33,6 +33,15 @@ if __name__ == "__main__":
         print(f"{name:9s} cosine(contrastive, -true grad) = {float(cos):+.3f}")
 
     # swap supervisor here
-    w, hist = train(system, task, supervisors["gradient"], ts)
+    w, hist = train(system, 
+                    task, 
+                    supervisors["gradient"], 
+                    ts,
+                    eta=0.001,
+                    alpha=0.1,
+                    epochs=500,
+                    log_every=50
+                    )
     
-    plot_results(system, system.w0, w, ts, task, hist, out_idx=N - 1, target=target)
+    plot_results(system, system.w0, w, ts, task, hist, out_idx=N - 1, target=target,
+                 path = "figures/results.png")
