@@ -1,6 +1,7 @@
 
 from base import *
 from supervisors import gradient_supervisor, forward_supervisor
+from plotting import plot_results
 
 # ---------- Example: non-reciprocal linear network ------------------------
 if __name__ == "__main__":
@@ -33,3 +34,5 @@ if __name__ == "__main__":
 
     # swap supervisor here
     w, hist = train(system, task, supervisors["gradient"], ts)
+    
+    plot_results(system, system.w0, w, ts, task, hist, out_idx=N - 1, target=target)
