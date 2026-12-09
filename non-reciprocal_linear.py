@@ -57,7 +57,9 @@ w, hist = train(system,
                 eta=1e-3,
                 alpha=0.1,
                 epochs=300,
-                log_every=20
+                log_every=20,
+                snap_every=50,
+                snap_kwargs=dict(out_idx=N-1, target=target)
                 )
 
 

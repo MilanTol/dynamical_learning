@@ -66,7 +66,7 @@ def train(sys: System,
     """
     
     w, dt, hist = sys.w0, ts[1] - ts[0], []
-    for e in range(epochs):
+    for e in range(epochs+1):
         xF = simulate(sys, w, ts, task)
         xC = supervisor(sys, w, ts, task, xF, eta)
         w = w + alpha * contrastive_update(sys, w, xF, xC, ts, task, eta)
@@ -76,7 +76,7 @@ def train(sys: System,
         if e % log_every == 0:
             print(f"epoch {e:4d}  cost {cost:.5f}")
             
-        if snap_every and snap_every % e == 0:
+        if snap_every and e % snap_every == 0:
             plot_progress(sys, w, ts, task, epoch=e, cost=cost, x=xF, **(snap_kwargs or {}))
             
     return w, hist
