@@ -1,5 +1,5 @@
 from .base import *
-
+from .plotting import plot_progress
 
 def train(sys: System,
           task: Task,
@@ -8,7 +8,9 @@ def train(sys: System,
           eta=1e-3, 
           alpha=1e-1, 
           epochs=300, 
-          log_every=50
+          log_every=50,
+          snap_every=None,
+          snap_kwargs=None,
 ):
     """Train system parameters with contrastive (coupled) learning.
 
@@ -41,6 +43,10 @@ def train(sys: System,
         Number of training iterations (full-batch, one task instance each).
     log_every : int, default 50
         Print the epoch and cost every `log_every` epochs.
+    plot_every : int, default None
+        Plot the network and target versus input every 'plot_every' epochs.
+    snap_kwargs :
+        kwargs for plotting.
 
     Returns
     -------
@@ -66,7 +72,12 @@ def train(sys: System,
         w = w + alpha * contrastive_update(sys, w, xF, xC, ts, task, eta)
         cost = float(jax.vmap(task.cost)(xF, ts).sum() * dt)
         hist.append(cost)
+
         if e % log_every == 0:
             print(f"epoch {e:4d}  cost {cost:.5f}")
+            
+        if snap_every and snap_every % e == 0:
+            plot_progress(sys, w, ts, task, epoch=e, cost=cost, x=xF, **(snap_kwargs or {}))
+            
     return w, hist
 
