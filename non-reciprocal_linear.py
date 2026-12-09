@@ -14,7 +14,7 @@ Linear network with non reciprocal weights
 def F(x, W, t, inp):                       # dx/dt = -x + W x + input
     return -x + W @ x + inp
 
-N = 6
+N = 4
 seed = 1
 key = jax.random.PRNGKey(seed)
 w0 = 0.1 * jax.random.normal(key, (N, N))
