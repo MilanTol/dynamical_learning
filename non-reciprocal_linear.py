@@ -1,5 +1,6 @@
 
 from src.base import *
+from src.train import train
 from src.supervisors import gradient_supervisor, forward_supervisor
 from src.plotting import plot_results
 
