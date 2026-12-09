@@ -27,16 +27,22 @@ class Task:
 
 # ---------- 2. Core machinery (reused for every system) ---------------------
 def simulate(sys, w, ts, task, nudge=None):
-    """Euler integration. Returns trajectory xs of shape (T, N)."""
+    """Euler integration. nudge: None, a (T, N) array, or a callable (t, x) -> (N,)."""
     dt = ts[1] - ts[0]
+
     if nudge is None:
-        nudge = jnp.zeros((len(ts), sys.x0.shape[0]))
+        nudge_fn = lambda k, t, x: 0.0
+    elif callable(nudge):
+        nudge_fn = lambda k, t, x: nudge(t, x)
+    else:
+        nudge_fn = lambda k, t, x: nudge[k]          # array: index by step
 
-    def step(x, args):
-        t, n = args
-        return x + dt * (sys.F(x, w, t, task.inp(t)) + n), x
+    def step(x, kt):
+        k, t = kt
+        dx = sys.F(x, w, t, task.inp(t)) + nudge_fn(k, t, x)
+        return x + dt * dx, x
 
-    _, xs = jax.lax.scan(step, sys.x0, (ts, nudge))
+    _, xs = jax.lax.scan(step, sys.x0, (jnp.arange(len(ts)), ts))
     return xs
 
 

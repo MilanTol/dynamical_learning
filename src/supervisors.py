@@ -4,14 +4,18 @@ import jax.numpy as jnp
 from src.base import simulate
 
 # A supervisor returns the clamped trajectory: sup(sys, w, ts, task, xF, eta) -> xC.
+
+
 def forward_supervisor(out_mask):
     """
     Nudge only output nodes along -dc/dx; physics propagates it.
     Causal/local but only approximates the gradient.
     """
+    # simulating gives xC_a(t) = xF_a(t) + int dt S_aO(t', t) n_0(t') dt'
+    
     def sup(sys, w, ts, task, xF, eta):
         n = -jax.vmap(jax.grad(task.cost))(xF, ts) * out_mask
-        return simulate(sys, w, ts, task, nudge=eta * n)
+        return simulate(sys, w, ts, task, nudge=eta*n)
     return sup
 
 
